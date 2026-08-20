@@ -208,6 +208,7 @@ ul li {
   list-style: none;
   margin-bottom: 0;
   display: flex;
+  flex-wrap: wrap;
   gap: 0;
   padding-left: 0;
 }
@@ -237,6 +238,13 @@ ul li {
   text-decoration: none;
 }
 
+@media (max-width: 550px) {
+  .navbar-link {
+    padding: 10px 12px;
+    font-size: 1.0rem;
+  }
+}
+
 /* ---- Sections ---- */
 .docs-section {
   border-top: 1px solid var(--border-light);
@@ -253,8 +261,11 @@ ul li {
 /* Staggered animation for sections */
 #bio          { animation-delay: 0.05s; }
 #news         { animation-delay: 0.1s; }
+#education    { animation-delay: 0.12s; }
 #publications { animation-delay: 0.15s; }
-#projects     { animation-delay: 0.2s; }
+#experience   { animation-delay: 0.18s; }
+#honors       { animation-delay: 0.2s; }
+#projects     { animation-delay: 0.22s; }
 #blog         { animation-delay: 0.25s; }
 #cv           { animation-delay: 0.3s; }
 
@@ -332,11 +343,29 @@ ul li {
   color: var(--text);
 }
 
+h5 {
+  font-size: 1.9rem;
+  line-height: 1.4;
+  color: var(--text);
+}
+
 .paper p {
   margin-bottom: 2px;
   font-size: 1.05rem;
   line-height: 1.55;
   color: var(--text-secondary);
+}
+
+.paper ul {
+  margin: 8px 0 4px;
+  padding-left: 22px;
+  font-size: 1.0rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.paper ul li {
+  margin-bottom: 4px;
 }
 
 .paper .figure {
