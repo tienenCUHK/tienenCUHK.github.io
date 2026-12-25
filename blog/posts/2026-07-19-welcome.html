@@ -4,55 +4,102 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Welcome to My Blog | Yinghan Zhang</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/skeleton/2.0.4/skeleton.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <meta name="description" content="Welcome to the academic blog of Yinghan Zhang — notes, paper summaries, and thoughts on AI for Science.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../libs/custom/my_css.css">
+  <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
-<div class="container">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+  <symbol id="i-sun" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </g>
+  </symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a7 7 0 1 0 11 11Z"/>
+  </symbol>
+</svg>
 
-  <section class="header">
-    <div class="row">
-      <div class="three columns">
-        <a href="/"><img class="u-max-full-width profile-pic" src="../../assets/img/prof_pic.jpg" alt="Profile photo" width="150"></a>
-      </div>
-      <div class="nine columns main-description">
-        <h1><a href="/" style="color: inherit; text-decoration: none;">Yinghan Zhang</a></h1>
-        <p><a href="/blog/">&larr; All Posts</a></p>
-      </div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="../../">Yinghan <span>Zhang</span></a>
+    <nav class="site-nav site-nav--plain" aria-label="Site navigation">
+      <a href="../../#bio">Bio</a>
+      <a href="../../#publications">Publications</a>
+      <a href="../../#projects">Projects</a>
+      <a href="../">Blog</a>
+      <a href="../../#cv">CV</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme" title="Toggle light / dark theme">
+        <svg class="theme-icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+        <svg class="theme-icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+      </button>
     </div>
-  </section>
+  </div>
+</header>
 
-  <div class="docs-section">
-    <h4><b>Welcome to My Blog</b></h4>
-    <p style="color: #888; font-size: 0.9rem;">July 19, 2026</p>
+<main id="main" class="subpage">
+  <a class="back-link" href="../" style="margin-bottom: 26px;">
+    <svg aria-hidden="true" style="transform: rotate(180deg);"><use href="#i-arrow"></use></svg>
+    All posts
+  </a>
 
-    <p>
-      Welcome to my academic blog! Here I plan to share:
-    </p>
+  <div class="subpage-head" style="margin-bottom: 30px;">
+    <span class="subpage-eyebrow">Notes</span>
+    <h1>Welcome to My Blog</h1>
+    <div class="post-meta">
+      <span>July 19, 2026</span>
+      <span aria-hidden="true">·</span>
+      <span>Yinghan Zhang</span>
+    </div>
+  </div>
 
+  <div class="prose">
+    <p>Welcome to my academic blog! Here I plan to share:</p>
     <ul>
-      <li><b>Paper summaries</b> — concise breakdowns of interesting papers in AI for Science</li>
-      <li><b>Tutorials</b> — practical guides on tools and methods I use</li>
-      <li><b>Research notes</b> — ideas, experiments, and lessons learned</li>
-      <li><b>Conference reports</b> — highlights from conferences I attend</li>
+      <li><strong>Paper summaries</strong> — concise breakdowns of interesting papers in AI for Science</li>
+      <li><strong>Tutorials</strong> — practical guides on tools and methods I use</li>
+      <li><strong>Research notes</strong> — ideas, experiments, and lessons learned</li>
+      <li><strong>Conference reports</strong> — highlights from conferences I attend</li>
     </ul>
-
     <p>
       Stay tuned for more content. In the meantime, check out my
-      <a href="/#publications">publications</a> and
-      <a href="/#projects">projects</a>.
+      <a href="../../#publications">publications</a> and
+      <a href="../../#projects">projects</a>.
     </p>
   </div>
+</main>
 
-  <div class="footer">
-    <p>&copy; 2026 Yinghan Zhang · <a href="/">Home</a> · <a href="/blog/">Blog</a></p>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>&copy; 2026 Yinghan Zhang · Department of Surgery, CUHK</p>
+    <div class="footer-links">
+      <a href="../../">Home</a>
+      <a href="../">Blog</a>
+      <a href="mailto:yhzhang@surgery.cuhk.edu.hk">Email</a>
+    </div>
   </div>
+</footer>
 
-</div>
-
+<script src="../../libs/custom/site.js" defer></script>
 </body>
 </html>
