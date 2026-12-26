@@ -9,10 +9,24 @@
   /* ---------- Theme toggle ---------- */
   var themeBtn = document.getElementById('theme-toggle');
 
+  function isZh() {
+    return doc.getAttribute('lang') === 'zh-CN' || doc.getAttribute('data-lang') === 'zh';
+  }
+
   function syncThemeButton() {
     if (!themeBtn) return;
     var isDark = doc.getAttribute('data-theme') === 'dark';
-    themeBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    var label;
+    var title;
+    if (isZh()) {
+      label = isDark ? '切换到浅色主题' : '切换到深色主题';
+      title = '切换浅色 / 深色主题';
+    } else {
+      label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+      title = 'Toggle light / dark theme';
+    }
+    themeBtn.setAttribute('aria-label', label);
+    themeBtn.setAttribute('title', title);
   }
 
   if (themeBtn) {
@@ -26,6 +40,8 @@
       syncThemeButton();
     });
   }
+
+  document.addEventListener('langchange', syncThemeButton);
 
   /* ---------- Mobile navigation ---------- */
   var header = document.getElementById('site-header');

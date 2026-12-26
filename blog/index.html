@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blog | Yinghan Zhang</title>
-  <meta name="description" content="Notes, paper summaries, and thoughts on AI for Science by Yinghan Zhang.">
+  <title data-zh="博客 | Yinghan Zhang">Blog | Yinghan Zhang</title>
+  <meta name="description" content="Notes, paper summaries, and thoughts on AI for Science by Yinghan Zhang." data-zh-content="Yinghan Zhang 关于 AI for Science 的笔记、论文解读与思考。">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,6 +18,9 @@
         var saved = localStorage.getItem('theme');
         var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
+        var lang = localStorage.getItem('lang') === 'zh' ? 'zh' : 'en';
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
       } catch (e) {}
     })();
   </script>
@@ -42,20 +45,24 @@
   </symbol>
 </svg>
 
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" data-zh="跳到正文">Skip to content</a>
 
 <header class="site-header" id="site-header">
   <div class="site-header-inner">
     <a class="brand" href="../">Yinghan <span>Zhang</span></a>
-    <nav class="site-nav site-nav--plain" aria-label="Site navigation">
-      <a href="../#bio">Bio</a>
-      <a href="../#publications">Publications</a>
-      <a href="../#projects">Projects</a>
-      <a href="../" aria-current="page" class="is-active">Blog</a>
-      <a href="../#cv">CV</a>
+    <nav class="site-nav site-nav--plain" aria-label="Site navigation" data-zh-aria-label="站点导航">
+      <a href="../#bio" data-zh="简介">Bio</a>
+      <a href="../#publications" data-zh="论文发表">Publications</a>
+      <a href="../#projects" data-zh="研究项目">Projects</a>
+      <a href="../" aria-current="page" class="is-active" data-zh="博客">Blog</a>
+      <a href="../#cv" data-zh="简历">CV</a>
     </nav>
     <div class="header-actions">
-      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme" title="Toggle light / dark theme">
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language to Chinese" title="切换到中文">
+        <span class="lang-opt is-active" data-lang-opt="en">EN</span>
+        <span class="lang-opt" data-lang-opt="zh">中文</span>
+      </button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle light / dark theme">
         <svg class="theme-icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
         <svg class="theme-icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
       </button>
@@ -65,30 +72,31 @@
 
 <main id="main" class="subpage">
   <div class="subpage-head">
-    <span class="subpage-eyebrow">Writing</span>
-    <h1>Blog</h1>
-    <p class="subpage-lead">Notes, paper summaries, tutorials, and thoughts on AI for Science.</p>
+    <span class="subpage-eyebrow" data-zh="写作">Writing</span>
+    <h1 data-zh="博客">Blog</h1>
+    <p class="subpage-lead" data-zh="关于 AI for Science 的笔记、论文解读、教程与思考。">Notes, paper summaries, tutorials, and thoughts on AI for Science.</p>
   </div>
 
   <ul class="news">
     <li class="news-item">
       <span class="news-date">07/2026</span>
-      <p><a href="posts/2026-07-19-welcome.html">Welcome to My Blog</a></p>
+      <p><a href="posts/2026-07-19-welcome.html" data-zh="欢迎来到我的博客">Welcome to My Blog</a></p>
     </li>
   </ul>
 </main>
 
 <footer class="site-footer">
   <div class="footer-inner">
-    <p>&copy; 2026 Yinghan Zhang · Department of Surgery, CUHK</p>
+    <p data-zh="&copy; 2026 Yinghan Zhang · 香港中文大学医学院外科学系">&copy; 2026 Yinghan Zhang · Department of Surgery, CUHK</p>
     <div class="footer-links">
-      <a href="../">Home</a>
-      <a href="../#publications">Publications</a>
-      <a href="mailto:yhzhang@surgery.cuhk.edu.hk">Email</a>
+      <a href="../" data-zh="首页">Home</a>
+      <a href="../#publications" data-zh="论文发表">Publications</a>
+      <a href="mailto:yhzhang@surgery.cuhk.edu.hk" data-zh="邮箱">Email</a>
     </div>
   </div>
 </footer>
 
+<script src="../libs/custom/i18n.js" defer></script>
 <script src="../libs/custom/site.js" defer></script>
 </body>
 </html>
